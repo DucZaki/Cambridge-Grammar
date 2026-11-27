@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/dictationpractice.tsx","./src/components/youtubesegmentplayer.tsx","./src/data/cambridgeunits.ts","./src/types/dictation.ts","./src/utils/diffchecker.ts","./src/utils/storage.ts","./src/utils/subtitleparser.ts"],"version":"5.6.3"}

@@ -1,0 +1,171 @@
+1
+00:00:04,555 --> 00:00:05,675
+!
+
+2
+00:00:08,455 --> 00:00:10,635
+Westfield Sports Centre, can I help you?
+
+3
+00:00:11,135 --> 00:00:16,795
+Yes, I hope so. I've recently moved to the area and I want to do some sports activities.
+
+4
+00:00:17,295 --> 00:00:22,635
+Well, we have excellent facilities, including a new gymnasium and several tennis courts.
+
+5
+00:00:23,175 --> 00:00:25,735
+Our tennis team are always looking for new people.
+
+6
+00:00:25,995 --> 00:00:32,255
+Oh, I was never any good at gymnastics and I don't think I've got the time to put into learning tennis.
+
+7
+00:00:32,255 --> 00:00:39,975
+Yes, no I'm more interested in swimming and I'd also like to take a few yoga classes if I can.
+
+8
+00:00:40,255 --> 00:00:49,075
+OK, well we have three swimming pools, an Olympic size 50 metre pool and a 25 metre pool, which are both outdoors,
+
+9
+00:00:49,435 --> 00:00:56,815
+and a heated indoor pool which is just 15 metres long but is very popular with our members in the winter.
+
+10
+00:00:57,035 --> 00:01:01,055
+I bet it is. Do members have to pay to use the pools?
+
+11
+00:01:01,055 --> 00:01:06,175
+Well, members don't pay for the pools if they just want to swim laps on their own.
+
+12
+00:01:06,635 --> 00:01:11,855
+We even offer complimentary classes for beginners, but we do charge a small fee if you want to
+
+13
+00:01:11,855 --> 00:01:14,415
+take part in the advanced training sessions.
+
+14
+00:01:14,815 --> 00:01:18,495
+And there's also a fee for our water-based keep fit class.
+
+15
+00:01:18,675 --> 00:01:19,375
+Right.
+
+16
+00:01:19,995 --> 00:01:25,155
+And would I need to book any of the facilities, or can I just come whenever I want?
+
+17
+00:01:25,275 --> 00:01:30,495
+We don't actually allow anyone to book the swimming lanes or the gym equipment, but for
+
+18
+00:01:30,495 --> 00:01:36,035
+For safety reasons, we can only have a maximum of seven people in the sauna at any one time,
+
+19
+00:01:36,035 --> 00:01:38,555
+so you do need to put your name on the list for that.
+
+20
+00:01:38,935 --> 00:01:44,895
+Fine. Now, I'd also really like to take a yoga class. Do you have any?
+
+21
+00:01:45,095 --> 00:01:51,895
+Yes. There are classes on Monday, Tuesday and Friday, in the morning from 10 till 11,
+
+22
+00:01:52,395 --> 00:01:58,735
+and then every Saturday and Sunday in the evening. Those classes are a bit longer, starting
+
+23
+00:01:58,735 --> 00:02:01,495
+at 6 and finishing at 7.30.
+
+24
+00:02:01,895 --> 00:02:05,275
+Right. I'll just make a note of that.
+
+25
+00:02:07,075 --> 00:02:11,955
+So, does that mean that if I enrol, I can come on each of those days?
+
+26
+00:02:12,515 --> 00:02:16,815
+No. Each day is a different level, so you only come once a week.
+
+27
+00:02:17,155 --> 00:02:23,095
+Oh, I see. Well, I've been doing yoga for a little while now, but I am still finding
+
+28
+00:02:23,095 --> 00:02:26,835
+it quite difficult. Which level do you think I should choose?
+
+29
+00:02:26,835 --> 00:02:34,215
+Most people start at the lowest level, and then you can sort to the instructor about changing if you think it's too easy.
+
+30
+00:02:34,355 --> 00:02:37,015
+OK. How much are the classes?
+
+31
+00:02:37,435 --> 00:02:39,535
+They're £1.50 an hour for members.
+
+32
+00:02:39,895 --> 00:02:46,835
+Great. Now I'd like to come in and look at the facilities. Would someone be able to show me around?
+
+33
+00:02:46,915 --> 00:02:48,055
+Yes, no problem.
+
+34
+00:02:48,655 --> 00:02:49,975
+Who should I ask for?
+
+35
+00:02:49,975 --> 00:02:57,355
+Ask for me. My name is John Doherty. That's D-O-H-E-R-T-Y.
+
+36
+00:02:57,595 --> 00:03:00,595
+And should I just ask for you at the reception?
+
+37
+00:03:01,055 --> 00:03:08,655
+Actually, my office is on a different level. Take the lift up to level one and you'll see my name on the door right in front of you.
+
+38
+00:03:08,995 --> 00:03:14,875
+Great. Erm, I'd like to come tomorrow if that's OK. What time suits you?
+
+39
+00:03:14,875 --> 00:03:20,835
+Well, I have appointments from 9 to 10.30, so could you make it 11?
+
+40
+00:03:21,155 --> 00:03:27,175
+I'm sure that will be fine, but can I just take your direct number in case something else crops up?
+
+41
+00:03:27,235 --> 00:03:34,415
+That's a good idea. My number's 0-1-1-7, 9-6-5, 4-7-8.
+
+42
+00:03:34,855 --> 00:03:42,975
+Great. I think that's everything, so I'll see you tomorrow. Oh, my name's Alison Martin, by the way.
+
+43
+00:03:42,975 --> 00:03:45,055
+Thanks Alison. See you tomorrow.

@@ -1,0 +1,208 @@
+import { CambridgeUnit, UnitRecording } from '../types/dictation';
+
+function rec(id: string, label: string, trackNumber: number): UnitRecording {
+  return {
+    id,
+    label,
+    trackNumber,
+    audioUrl: `/audio/${id}.mp3`,
+    srtUrl: `/subtitles/${id}.srt`,
+  };
+}
+
+export const CAMBRIDGE_UNITS: CambridgeUnit[] = [
+  {
+    id: 'unit-01',
+    number: 1,
+    title: 'Unit 1: Present tenses',
+    grammarFocus: 'Present simple, present continuous, state verbs',
+    recordings: [
+      rec('rec-1a', 'Recording 1a', 2),
+      rec('rec-1b', 'Recording 1b', 3),
+    ],
+  },
+  {
+    id: 'unit-02',
+    number: 2,
+    title: 'Unit 2: Past tenses 1',
+    grammarFocus: 'Past simple, past continuous, used to, would',
+    recordings: [rec('rec-2', 'Recording 2', 4)],
+  },
+  {
+    id: 'unit-03',
+    number: 3,
+    title: 'Unit 3: Present perfect',
+    grammarFocus: 'Present perfect simple & continuous vs past simple',
+    recordings: [
+      rec('rec-3a', 'Recording 3a', 5),
+      rec('rec-3b', 'Recording 3b', 6),
+    ],
+  },
+  {
+    id: 'unit-04',
+    number: 4,
+    title: 'Unit 4: Past tenses 2',
+    grammarFocus: 'Past perfect simple & continuous',
+    recordings: [rec('rec-4', 'Recording 4', 7)],
+  },
+  {
+    id: 'unit-05',
+    number: 5,
+    title: 'Unit 5: Future 1',
+    grammarFocus: 'Present tenses for future, will, be going to',
+    recordings: [rec('rec-5', 'Recording 5', 8)],
+  },
+  {
+    id: 'unit-06',
+    number: 6,
+    title: 'Unit 6: Future 2',
+    grammarFocus: 'Future continuous, future perfect, future in the past',
+    recordings: [rec('rec-6', 'Recording 6', 9)],
+  },
+  {
+    id: 'unit-07',
+    number: 7,
+    title: 'Unit 7: Countable and uncountable nouns',
+    grammarFocus: 'Countable/uncountable nouns, quantity expressions',
+    recordings: [rec('rec-7', 'Recording 7', 10)],
+  },
+  {
+    id: 'unit-08',
+    number: 8,
+    title: 'Unit 8: Referring to nouns',
+    grammarFocus: 'Articles (a/an/the), demonstratives, possessives',
+    recordings: [
+      rec('rec-8a', 'Recording 8a', 11),
+      rec('rec-8b', 'Recording 8b', 12),
+    ],
+  },
+  {
+    id: 'unit-09',
+    number: 9,
+    title: 'Unit 9: Pronouns and referencing',
+    grammarFocus: 'Personal, reflexive, demonstrative pronouns & substitution',
+    recordings: [rec('rec-9', 'Recording 9', 13)],
+  },
+  {
+    id: 'unit-10',
+    number: 10,
+    title: 'Unit 10: Adjectives and adverbs',
+    grammarFocus: 'Describing nouns, gradable/ungradable adjectives, adverbs',
+    recordings: [rec('rec-10', 'Recording 10', 14)],
+  },
+  {
+    id: 'unit-11',
+    number: 11,
+    title: 'Unit 11: Comparing things',
+    grammarFocus: 'Comparative and superlative adjectives & adverbs',
+    recordings: [rec('rec-11', 'Recording 11', 15)],
+  },
+  {
+    id: 'unit-12',
+    number: 12,
+    title: 'Unit 12: The noun phrase',
+    grammarFocus: 'Noun + prepositional phrase, participle clauses, to-infinitives',
+    recordings: [rec('rec-12', 'Recording 12', 16)],
+  },
+  {
+    id: 'unit-13',
+    number: 13,
+    title: 'Unit 13: Modals 1',
+    grammarFocus: 'Ability, possibility, alternatives to modals',
+    recordings: [
+      rec('rec-13a', 'Recording 13a', 17),
+      rec('rec-13b', 'Recording 13b', 18),
+    ],
+  },
+  {
+    id: 'unit-14',
+    number: 14,
+    title: 'Unit 14: Modals 2',
+    grammarFocus: 'Obligation, necessity, suggestions, orders, advice',
+    recordings: [rec('rec-14', 'Recording 14', 19)],
+  },
+  {
+    id: 'unit-15',
+    number: 15,
+    title: 'Unit 15: Reported speech',
+    grammarFocus: 'Tense changes, reporting verbs, reported questions',
+    recordings: [
+      rec('rec-15a', 'Recording 15a', 20),
+      rec('rec-15b', 'Recording 15b', 21),
+      rec('rec-15c', 'Recording 15c', 22),
+    ],
+  },
+  {
+    id: 'unit-16',
+    number: 16,
+    title: 'Unit 16: Verb + verb patterns',
+    grammarFocus: 'Verb + to-infinitive, verb + -ing, verb + object',
+    recordings: [rec('rec-16', 'Recording 16', 23)],
+  },
+  {
+    id: 'unit-17',
+    number: 17,
+    title: 'Unit 17: Likelihood based on conditions 1',
+    grammarFocus: 'Zero, first and second conditionals',
+    recordings: [rec('rec-17', 'Recording 17', 24)],
+  },
+  {
+    id: 'unit-18',
+    number: 18,
+    title: 'Unit 18: Likelihood based on conditions 2',
+    grammarFocus: 'Third conditional, mixed conditionals, wish/if only',
+    recordings: [rec('rec-18', 'Recording 18', 25)],
+  },
+  {
+    id: 'unit-19',
+    number: 19,
+    title: 'Unit 19: Prepositions',
+    grammarFocus: 'Prepositions of place, time, movement & dependent prepositions',
+    recordings: [
+      rec('rec-19a', 'Recording 19a', 26),
+      rec('rec-19b', 'Recording 19b', 27),
+    ],
+  },
+  {
+    id: 'unit-20',
+    number: 20,
+    title: 'Unit 20: Relative clauses',
+    grammarFocus: 'Defining & non-defining relative clauses, participles',
+    recordings: [rec('rec-20', 'Recording 20', 28)],
+  },
+  {
+    id: 'unit-21',
+    number: 21,
+    title: 'Unit 21: Ways of organising texts',
+    grammarFocus: 'Subject choice, it-clauses, there-clauses, ellipsis',
+    recordings: [rec('rec-21', 'Recording 21', 29)],
+  },
+  {
+    id: 'unit-22',
+    number: 22,
+    title: 'Unit 22: The passive',
+    grammarFocus: 'Passive forms, reporting with passives, have/get done',
+    recordings: [rec('rec-22', 'Recording 22', 30)],
+  },
+  {
+    id: 'unit-23',
+    number: 23,
+    title: 'Unit 23: Linking ideas',
+    grammarFocus: 'Conjunctions, adverbials, prepositions for contrast & cause',
+    recordings: [rec('rec-23', 'Recording 23', 31)],
+  },
+  {
+    id: 'unit-24',
+    number: 24,
+    title: 'Unit 24: Showing your position in a text',
+    grammarFocus: 'Pronouns, adverbs & hedging to express stance',
+    recordings: [rec('rec-24', 'Recording 24', 32)],
+  },
+  {
+    id: 'unit-25',
+    number: 25,
+    title: 'Unit 25: Nominalisation in written English',
+    grammarFocus: 'Forming noun phrases from verbs and adjectives',
+    recordings: [rec('rec-25', 'Recording 25', 33)],
+  },
+];

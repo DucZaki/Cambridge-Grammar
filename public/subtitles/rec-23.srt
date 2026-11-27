@@ -1,0 +1,87 @@
+1
+00:00:02,835 --> 00:00:08,335
+Fish has long been a stable food in many cultures, but there has been some controversy recently
+
+2
+00:00:08,335 --> 00:00:11,395
+about the benefits and risks of fish consumption.
+
+3
+00:00:11,795 --> 00:00:17,855
+For example, we know that fish supplies us with polyunsaturated fatty acids, substances
+
+4
+00:00:18,175 --> 00:00:21,035
+that have been found to protect against heart disease.
+
+5
+00:00:21,595 --> 00:00:26,515
+Moreover, because it is beneficial to the development of the brain, in many cultures
+
+6
+00:00:26,515 --> 00:00:28,795
+fish is known as a brain food.
+
+7
+00:00:28,795 --> 00:00:35,355
+However, recent studies have shown that fish can also contain mercury, which is poisonous
+
+8
+00:00:35,355 --> 00:00:39,035
+in large doses and has been linked to lower intelligence.
+
+9
+00:00:39,695 --> 00:00:45,335
+As a result, people are unsure whether to increase or decrease the amount of fish they eat.
+
+10
+00:00:46,015 --> 00:00:52,635
+We recently undertook a project to evaluate the health advice currently being given about fish consumption.
+
+11
+00:00:53,375 --> 00:00:58,055
+Although this work was supported by grants from the Fisheries Scholarship Fund, this
+
+12
+00:00:58,055 --> 00:01:02,335
+This did not affect the research findings or interpretations of the results.
+
+13
+00:01:03,015 --> 00:01:08,155
+We discovered that, in spite of the literature available on the risks and benefits of fish
+
+14
+00:01:08,155 --> 00:01:12,095
+consumption, there are still important gaps in this information.
+
+15
+00:01:12,855 --> 00:01:18,415
+Despite these gaps, however, decisions about how to advise people on fish consumption should
+
+16
+00:01:18,415 --> 00:01:21,035
+be made based on what we know now.
+
+17
+00:01:21,035 --> 00:01:28,095
+Firstly, in terms of heart disease, it has been shown that consuming even small quantities
+
+18
+00:01:28,095 --> 00:01:32,435
+of fish can lower your risk of heart disease by 17%.
+
+19
+00:01:32,435 --> 00:01:38,395
+Secondly, consuming fish is known to have a beneficial effect on brain development.
+
+20
+00:01:38,915 --> 00:01:44,815
+Finally, although exposure to mercury through eating fish can have a negative effect on
+
+21
+00:01:44,815 --> 00:01:49,455
+IQ levels, the effects that have been observed are relatively small.
+
+22
+00:01:49,455 --> 00:01:56,035
+To sum up, it would seem that the health benefits of eating fish outweigh the risks.
