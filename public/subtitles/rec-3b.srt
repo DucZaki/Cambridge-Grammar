@@ -12,7 +12,7 @@ I've collected plenty of information for the assignment that way.
 
 4
 00:00:15,254 --> 00:00:16,874
-Oh, that's good advice.
+That's good advice.
 
 5
 00:00:17,454 --> 00:00:22,934
@@ -24,7 +24,7 @@ I probably wasted a lot of time last week.
 
 7
 00:00:26,234 --> 00:00:29,294
-Oh, I'll tell you what other things I found really helpful.
+I'll tell you what other things I found really helpful.
 
 8
 00:00:29,294 --> 00:00:33,454
@@ -72,8 +72,8 @@ I went to bed at 10.30 last night, and I feel great.
 
 19
 00:01:26,674 --> 00:01:35,494
-Well, I've just got up and I'm already tired. I must try going to bed earlier. At least till I've done this assignment.
+I've just got up and I'm already tired. I must try going to bed earlier. At least till I've done this assignment.
 
 20
 00:01:35,854 --> 00:01:37,534
-Yeah, it should help.
+It should help.

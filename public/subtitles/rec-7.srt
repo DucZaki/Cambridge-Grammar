@@ -12,7 +12,7 @@ Now, we need to make it sound inviting.
 
 4
 00:00:14,617 --> 00:00:21,077
-Well, the room might be on the small side, but the windows are very big, so the natural light is really nice.
+The room might be on the small side, but the windows are very big, so the natural light is really nice.
 
 5
 00:00:21,477 --> 00:00:23,717
@@ -20,7 +20,7 @@ Few rooms have such good natural light.
 
 6
 00:00:23,877 --> 00:00:29,497
-Yeah, it's a great room for working in during the day, and it's also got a great view of the garden.
+It's a great room for working in during the day, and it's also got a great view of the garden.
 
 7
 00:00:29,497 --> 00:00:33,357
@@ -28,7 +28,7 @@ Exactly. What shall we say about the furniture?
 
 8
 00:00:34,317 --> 00:00:38,117
-Well, it's not luxurious, but it is very comfortable.
+It's not luxurious, but it is very comfortable.
 
 9
 00:00:38,737 --> 00:00:40,357
@@ -36,7 +36,7 @@ The room has everything you need.
 
 10
 00:00:40,657 --> 00:00:43,737
-Oh, except they will need to bring their own lamp.
+Except they will need to bring their own lamp.
 
 11
 00:00:44,157 --> 00:00:47,617
@@ -84,7 +84,7 @@ I suppose not, because the desk has got shelves on top as well.
 
 22
 00:01:25,097 --> 00:01:27,697
-Well, they're really handy for putting books on.
+They're really handy for putting books on.
 
 23
 00:01:28,417 --> 00:01:29,337
@@ -120,7 +120,7 @@ Or is that too little?
 
 31
 00:01:46,117 --> 00:01:52,677
-Well, let's say it includes electricity and any other household bills, and make it £60.
+Let's say it includes electricity and any other household bills, and make it £60.
 
 32
 00:01:53,457 --> 00:01:56,597
@@ -144,4 +144,4 @@ Yes, I have. But there are lots of advertisements for accommodation,
 
 37
 00:02:07,437 --> 00:02:10,037
-and I want to look at them before we finish ours.
+And I want to look at them before we finish ours.

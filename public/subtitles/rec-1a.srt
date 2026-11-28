@@ -4,11 +4,11 @@ Excuse me, I'm conducting a survey on how people spend their free time. Do you m
 
 2
 00:00:11,497 --> 00:00:18,477
-Oh, uh, okay. I'm just waiting for my friends. They're always late, so I should have a few minutes.
+I'm just waiting for my friends. They're always late, so I should have a few minutes.
 
 3
 00:00:18,897 --> 00:00:21,217
-Right. Now, can I have your name?
+Now, can I have your name?
 
 4
 00:00:21,677 --> 00:00:26,357
@@ -20,7 +20,7 @@ And do you work, or are you a student, Peter?
 
 6
 00:00:30,277 --> 00:00:36,797
-Well, both actually. I'm studying really hard for my exams this month. I'm doing maths at university.
+Both actually. I'm studying really hard for my exams this month. I'm doing maths at university.
 
 7
 00:00:37,477 --> 00:00:42,657
@@ -52,7 +52,7 @@ And if so, how often?
 
 14
 00:01:03,497 --> 00:01:10,677
-Sure. Okay. Well, I love music and I'm learning to play the piano.
+I love music and I'm learning to play the piano.
 
 15
 00:01:11,317 --> 00:01:15,637
@@ -80,7 +80,7 @@ I assume you're too busy to play them.
 
 21
 00:01:33,577 --> 00:01:37,437
-Well, I used to play them all the time, but now I'm too busy studying.
+I used to play them all the time, but now I'm too busy studying.
 
 22
 00:01:37,817 --> 00:01:39,077
@@ -124,7 +124,7 @@ I much prefer playing football to watching it on TV, though I do occasionally wa
 
 32
 00:02:20,497 --> 00:02:22,397
-match if there's a big final or something.
+Match if there's a big final or something.
 
 33
 00:02:23,017 --> 00:02:25,397
@@ -136,7 +136,7 @@ I'd love to be able to afford to go every week because I support my local team, 
 
 35
 00:02:30,977 --> 00:02:33,957
-students don't generally have much money, you know.
+Students don't generally have much money, you know.
 
 36
 00:02:34,577 --> 00:02:36,937
@@ -144,7 +144,7 @@ I can't remember the last time I went to a live match.
 
 37
 00:02:37,537 --> 00:02:39,557
-Oh, sorry, I can see my friends.
+Sorry, I can see my friends.
 
 38
 00:02:39,857 --> 00:02:40,857

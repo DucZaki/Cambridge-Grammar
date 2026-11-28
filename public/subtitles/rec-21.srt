@@ -4,7 +4,7 @@ Excuse me, can you spare a few minutes to answer some questions?
 
 2
 00:00:07,319 --> 00:00:11,259
-Um, yes, I suppose so. What's it for?
+Yes, I suppose so. What's it for?
 
 3
 00:00:11,479 --> 00:00:15,859
@@ -12,7 +12,7 @@ I'm doing a survey about people's shopping habits for a university assignment.
 
 4
 00:00:16,119 --> 00:00:17,859
-Oh, alright then.
+Alright then.
 
 5
 00:00:17,879 --> 00:00:21,419
@@ -32,7 +32,7 @@ And how many times a week do you do the food shopping?
 
 9
 00:00:31,539 --> 00:00:36,059
-Well, I usually do my food shopping once a week at the supermarket.
+I usually do my food shopping once a week at the supermarket.
 
 10
 00:00:36,679 --> 00:00:40,359
@@ -40,7 +40,7 @@ Do you usually shop alone or with someone else in your family?
 
 11
 00:00:40,779 --> 00:00:42,859
-Oh, I always do it on my own.
+I always do it on my own.
 
 12
 00:00:43,159 --> 00:00:47,599
@@ -48,56 +48,52 @@ If I go with the others, they always put too many things in the trolley and it c
 
 13
 00:00:47,599 --> 00:00:48,339
-a fortune.
+A fortune.
 
 14
-00:00:48,699 --> 00:00:49,079
-Right.
-
-15
 00:00:49,719 --> 00:00:52,059
 And, do you always shop at this supermarket?
 
-16
+15
 00:00:52,399 --> 00:00:56,339
 Yes, it's very close to my house, so it's very convenient.
 
-17
+16
 00:00:56,339 --> 00:01:00,579
 And do you tend to do the shopping on the same day of the week?
 
-18
+17
 00:01:01,519 --> 00:01:08,319
-Er, yes, actually. I always do the food shopping on Thursdays, because I work Monday to Wednesday
+Yes, actually. I always do the food shopping on Thursdays, because I work Monday to Wednesday
+
+18
+00:01:08,319 --> 00:01:12,919
+And there are fewer people in the supermarket on Thursday than on Friday.
 
 19
-00:01:08,319 --> 00:01:12,919
-and there are fewer people in the supermarket on Thursday than on Friday.
-
-20
 00:01:13,359 --> 00:01:19,499
 Great. Finally, would you ever consider using a computer to buy your shopping online?
 
-21
+20
 00:01:20,059 --> 00:01:24,899
-Well, I did try it once, but I didn't like it.
+I did try it once, but I didn't like it.
 
-22
+21
 00:01:24,899 --> 00:01:26,659
 Can I ask you why not?
 
-23
+22
 00:01:27,379 --> 00:01:32,259
-Well, what I like is being able to see the products and walking around the shop
+What I like is being able to see the products and walking around the shop
+
+23
+00:01:32,259 --> 00:01:35,859
+And maybe buying things that aren't on my shopping list, you know.
 
 24
-00:01:32,259 --> 00:01:35,859
-and maybe buying things that aren't on my shopping list, you know.
-
-25
 00:01:36,559 --> 00:01:39,339
 You can't do that on your computer, can you?
 
-26
+25
 00:01:39,419 --> 00:01:40,999
 No, I suppose not.

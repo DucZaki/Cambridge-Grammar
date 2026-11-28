@@ -5,7 +5,7 @@ export interface SubtitleCue {
   text: string;
 }
 
-export type DiffStatus = 'correct' | 'wrong' | 'missing';
+export type DiffStatus = 'correct' | 'given' | 'wrong' | 'missing';
 
 export interface DiffToken {
   word: string;
@@ -43,6 +43,16 @@ export interface MistakeEntry {
   lastSeen: string;
   unitId: string;
   exampleSentence: string;
+}
+
+export interface VocabNoteEntry {
+  id: string;
+  word: string;
+  meaning: string;
+  unitId: string;
+  unitTitle: string;
+  contextSentence: string;
+  createdAt: string;
 }
 
 export interface PracticeSessionRecord {

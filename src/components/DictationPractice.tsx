@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  BookmarkPlus,
   BookOpen,
   CheckCircle2,
   ChevronLeft,
@@ -26,6 +27,7 @@ import {
   MistakeEntry,
   PracticeSessionRecord,
   SubtitleCue,
+  VocabNoteEntry,
 } from '../types/dictation';
 import {
   extractYouTubeId,
@@ -34,22 +36,28 @@ import {
   parseSubtitle,
 } from '../utils/subtitleParser';
 import { compareDictation, getNextWordHint } from '../utils/diffChecker';
+import { extractGivenHints } from '../utils/properNouns';
 import {
   addHistoryEntry,
+  addVocabNote,
   clearMistakes,
   getUnitCompletedSentences,
   loadAllProgress,
   loadHistory,
   loadMistakes,
   loadProgress,
+  loadVocabNotes,
   recordMistakes,
   removeMistake,
+  removeVocabNote,
   saveProgress,
+  updateVocabNote,
 } from '../utils/storage';
 import {
   YouTubeSegmentPlayer,
   YouTubeSegmentPlayerHandle,
 } from './YouTubeSegmentPlayer';
+import { VocabNotesSection } from './VocabNotesSection';
 
 const FALLBACK_CUES: SubtitleCue[] = [
   {
@@ -89,15 +97,19 @@ export default function DictationPractice() {
   const [showAnswer, setShowAnswer] = useState(false);
   const [realtimeDiff, setRealtimeDiff] = useState(false);
 
-  // Audio playback controls
+  // Audio playback controls (play once per sentence by default; Ctrl replays)
   const [isPlaying, setIsPlaying] = useState(false);
-  const [autoLoop, setAutoLoop] = useState(true);
+  const [autoLoop, setAutoLoop] = useState(false);
   const [playbackRate, setPlaybackRate] = useState(1);
 
   // LocalStorage records
   const [progressMap, setProgressMap] = useState(() => loadAllProgress());
   const [mistakes, setMistakes] = useState<MistakeEntry[]>(() => loadMistakes());
   const [history, setHistory] = useState<PracticeSessionRecord[]>(() => loadHistory());
+  const [vocabNotes, setVocabNotes] = useState<VocabNoteEntry[]>(() => loadVocabNotes());
+  const [noteWord, setNoteWord] = useState('');
+  const [noteMeaning, setNoteMeaning] = useState('');
+  const [noteSavedNotice, setNoteSavedNotice] = useState<string | null>(null);
   const [activeBottomTab, setActiveBottomTab] = useState<'mistakes' | 'history'>('mistakes');
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -105,6 +117,7 @@ export default function DictationPractice() {
   const loopTimerRef = useRef<number | null>(null);
   const objectUrlRef = useRef<string | null>(null);
   const inputRef = useRef<HTMLTextAreaElement | null>(null);
+  const noteMeaningRef = useRef<HTMLInputElement | null>(null);
   const ctrlUsedWithOtherKey = useRef(false);
 
   const activeUnit = useMemo(
@@ -121,6 +134,35 @@ export default function DictationPractice() {
 
   const currentCue = cues[currentIndex];
   const isCurrentSolved = Boolean(diffResult?.isExactMatch);
+  const givenHints = useMemo(
+    () => (currentCue ? extractGivenHints(currentCue.text) : []),
+    [currentCue]
+  );
+
+  const handleClickWordToNote = (rawWord: string) => {
+    const cleaned = rawWord.replace(/^[^A-Za-z0-9'’-]+|[^A-Za-z0-9'’-]+$/g, '');
+    if (!cleaned) return;
+    setNoteWord(cleaned);
+    setNoteSavedNotice(null);
+    noteMeaningRef.current?.focus();
+  };
+
+  const handleQuickSaveNote = () => {
+    const clean = noteWord.trim();
+    if (!clean) return;
+    const updated = addVocabNote({
+      word: clean,
+      meaning: noteMeaning.trim(),
+      unitId: activeUnit.id,
+      unitTitle: activeUnit.title,
+      contextSentence: currentCue?.text ?? '',
+    });
+    setVocabNotes(updated);
+    setNoteWord('');
+    setNoteMeaning('');
+    setNoteSavedNotice(`Đã lưu "${clean}" vào mục Từ vựng đã Note`);
+    window.setTimeout(() => setNoteSavedNotice(null), 2500);
+  };
 
   // Revoke object URL on unmount
   useEffect(() => {
@@ -1016,6 +1058,31 @@ export default function DictationPractice() {
               </div>
             </div>
 
+            {/* Pre-given Proper Nouns / Places / Spelled Names */}
+            {givenHints.length > 0 && (
+              <div className="p-3 rounded-xl bg-sky-50/80 border border-sky-200 flex flex-wrap items-center gap-2">
+                <span className="text-xs font-semibold text-sky-900">
+                  📌 Từ cho sẵn (tên riêng / địa danh — không cần gõ cũng tính đúng):
+                </span>
+                {givenHints.map((hint) => (
+                  <button
+                    key={hint}
+                    type="button"
+                    onClick={() => {
+                      setUserInput((prev) =>
+                        prev.trim() ? `${prev.trim()} ${hint}` : hint
+                      );
+                      inputRef.current?.focus();
+                    }}
+                    title="Bấm để chèn nhanh vào ô gõ"
+                    className="px-2.5 py-0.5 rounded-full bg-white text-sky-800 border border-sky-300 text-xs font-semibold hover:bg-sky-100 transition"
+                  >
+                    {hint}
+                  </button>
+                ))}
+              </div>
+            )}
+
             {/* Dictation Input Area */}
             <div className="space-y-3">
               <textarea
@@ -1024,7 +1091,7 @@ export default function DictationPractice() {
                 value={userInput}
                 onChange={(e) => handleInputChange(e.target.value)}
                 onKeyDown={handleTextareaKeyDown}
-                placeholder="Nghe câu hiện tại và gõ lại chính xác những gì bạn nghe được..."
+                placeholder="Nghe câu hiện tại (mỗi câu phát 1 lần, bấm Ctrl để nghe lại) và gõ nội dung nghe được (không bắt lỗi dấu chấm/phẩy hay viết tắt)..."
                 spellCheck={false}
                 autoComplete="off"
                 className="w-full rounded-xl border border-slate-300 p-4 text-base leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-slate-50/40"
@@ -1078,10 +1145,13 @@ export default function DictationPractice() {
             {diffResult && (
               <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
-                  <span>Kết quả so sánh từng từ (LCS Diff):</span>
-                  <div className="flex items-center gap-3">
+                  <span>Kết quả so sánh từng từ (bấm vào từ để Note từ vựng):</span>
+                  <div className="flex flex-wrap items-center gap-3">
                     <span className="flex items-center gap-1">
                       <span className="w-2.5 h-2.5 rounded-sm bg-emerald-200 inline-block" /> Đúng
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <span className="w-2.5 h-2.5 rounded-sm bg-sky-200 inline-block" /> Từ cho sẵn
                     </span>
                     <span className="flex items-center gap-1">
                       <span className="w-2.5 h-2.5 rounded-sm bg-rose-200 inline-block" /> Gõ sai / dư
@@ -1096,12 +1166,28 @@ export default function DictationPractice() {
                   {diffResult.tokens.map((t, idx) => {
                     if (t.status === 'correct') {
                       return (
-                        <span
+                        <button
                           key={idx}
-                          className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-medium"
+                          type="button"
+                          onClick={() => handleClickWordToNote(t.word)}
+                          title="Bấm để note từ này"
+                          className="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 font-medium hover:ring-2 hover:ring-amber-400 transition"
                         >
                           {t.word}
-                        </span>
+                        </button>
+                      );
+                    }
+                    if (t.status === 'given') {
+                      return (
+                        <button
+                          key={idx}
+                          type="button"
+                          onClick={() => handleClickWordToNote(t.word)}
+                          title="Tên riêng / địa danh cho sẵn (bấm để note)"
+                          className="px-2 py-0.5 rounded-md bg-sky-100 text-sky-800 border border-sky-200 font-medium hover:ring-2 hover:ring-amber-400 transition"
+                        >
+                          {t.word}
+                        </button>
                       );
                     }
                     if (t.status === 'wrong') {
@@ -1116,28 +1202,104 @@ export default function DictationPractice() {
                       );
                     }
                     return (
-                      <span
+                      <button
                         key={idx}
+                        type="button"
+                        onClick={() => showAnswer && handleClickWordToNote(t.word)}
                         className="px-2 py-0.5 rounded-md bg-amber-100 text-amber-900 border border-amber-300 font-mono text-sm"
-                        title="Từ bị thiếu"
+                        title={showAnswer ? 'Bấm để note từ này' : 'Từ bị thiếu'}
                       >
                         {showAnswer
                           ? t.word
                           : `${t.word[0] ?? ''}${'_'.repeat(Math.max(2, t.word.length - 1))}`}
-                      </span>
+                      </button>
                     );
                   })}
                 </div>
               </div>
             )}
 
-            {/* Transcript Reveal */}
+            {/* Transcript Reveal (words clickable to note) */}
             {showAnswer && currentCue && (
-              <div className="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-950 text-sm">
-                <strong className="font-semibold">Transcript gốc:</strong> {currentCue.text}
+              <div className="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-950 text-sm space-y-1.5">
+                <div className="font-semibold text-xs text-indigo-700">
+                  Transcript gốc (bấm vào từ bất kỳ để note):
+                </div>
+                <div className="flex flex-wrap gap-1 leading-relaxed">
+                  {currentCue.text.split(/\s+/).map((w, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => handleClickWordToNote(w)}
+                      className="px-1 rounded hover:bg-indigo-200/70 transition cursor-pointer"
+                    >
+                      {w}
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
+
+            {/* Quick Note Bar */}
+            <div className="p-3.5 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-900">
+                  <BookmarkPlus className="w-4 h-4 text-amber-700" />
+                  Note nhanh từ chưa biết
+                </span>
+                {noteSavedNotice && (
+                  <span className="text-[11px] font-semibold text-emerald-700">
+                    {noteSavedNotice}
+                  </span>
+                )}
+              </div>
+              <div className="flex flex-col sm:flex-row gap-2">
+                <input
+                  type="text"
+                  value={noteWord}
+                  onChange={(e) => setNoteWord(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      handleQuickSaveNote();
+                    }
+                  }}
+                  placeholder="Từ / cụm từ chưa biết..."
+                  className="sm:w-52 rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+                />
+                <input
+                  ref={noteMeaningRef}
+                  type="text"
+                  value={noteMeaning}
+                  onChange={(e) => setNoteMeaning(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      handleQuickSaveNote();
+                    }
+                  }}
+                  placeholder="Nghĩa hoặc ghi chú của bạn..."
+                  className="flex-1 rounded-lg border border-amber-300 bg-white px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+                />
+                <button
+                  type="button"
+                  onClick={handleQuickSaveNote}
+                  disabled={!noteWord.trim()}
+                  className="px-4 py-1.5 rounded-lg bg-amber-600 text-white text-xs sm:text-sm font-semibold hover:bg-amber-700 disabled:opacity-40 transition shrink-0"
+                >
+                  + Lưu từ
+                </button>
+              </div>
+            </div>
           </section>
+
+          {/* Dedicated Vocabulary Notes Section */}
+          <VocabNotesSection
+            notes={vocabNotes}
+            activeUnitId={activeUnit.id}
+            onUpdate={(id, w, m) => setVocabNotes(updateVocabNote(id, w, m))}
+            onRemove={(id) => setVocabNotes(removeVocabNote(id))}
+          />
 
           {/* Bottom Panel: Mistake Bank & Practice History */}
           <section className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 space-y-4">

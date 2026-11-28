@@ -1,10 +1,10 @@
 1
 00:00:07,461 --> 00:00:13,561
-Well, firstly, welcome to the university. My name's Jack Dawson and I am president of
+Firstly, welcome to the university. My name's Jack Dawson and I am president of
 
 2
 00:00:13,561 --> 00:00:18,661
-the Students' Union. I'm here to answer any questions you may have about university life.
+The Students' Union. I'm here to answer any questions you may have about university life.
 
 3
 00:00:19,341 --> 00:00:20,781
@@ -16,11 +16,11 @@ Yes, I'm not sure how to get a library card.
 
 5
 00:00:24,141 --> 00:00:29,691
-Ah, yes, that's very important. You need to go to the reception at the library and they'll
+Yes, that's very important. You need to go to the reception at the library and they'll
 
 6
 00:00:29,691 --> 00:00:34,291
-give you a form to complete. You'll also need to have your photo taken for the card.
+Give you a form to complete. You'll also need to have your photo taken for the card.
 
 7
 00:00:34,931 --> 00:00:37,931
@@ -32,7 +32,7 @@ Yes. In which case just give them your photo with the filled-in form and they wi
 
 9
 00:00:43,091 --> 00:00:43,471
-rest.
+Rest.
 
 10
 00:00:43,931 --> 00:00:49,311
@@ -40,11 +40,11 @@ I'm keen to start using the library as soon as possible. Do they process applica
 
 11
 00:00:49,631 --> 00:00:55,071
-Oh, yes. All applications are processed on the spot. So they'll be able to issue you
+Yes. All applications are processed on the spot. So they'll be able to issue you
 
 12
 00:00:55,071 --> 00:00:56,171
-a card straight away.
+A card straight away.
 
 13
 00:00:56,171 --> 00:00:58,711
@@ -60,7 +60,7 @@ I'm not really sure what it does.
 
 16
 00:01:05,171 --> 00:01:10,691
-Well, the Students' Union is a group which represents your views to the university.
+The Students' Union is a group which represents your views to the university.
 
 17
 00:01:11,071 --> 00:01:13,791
@@ -80,7 +80,7 @@ And how do you choose the Executive Committee?
 
 21
 00:01:24,551 --> 00:01:31,011
-Well, the executive committee is chosen by the students through an election process.
+The executive committee is chosen by the students through an election process.
 
 22
 00:01:31,571 --> 00:01:33,311
@@ -88,7 +88,7 @@ And what exactly do they do?
 
 23
 00:01:33,731 --> 00:01:40,531
-Well, the Students' Union is responsible for many of the extra facilities around the campus that are not related to study.
+The Students' Union is responsible for many of the extra facilities around the campus that are not related to study.
 
 24
 00:01:41,011 --> 00:01:47,511
@@ -100,7 +100,7 @@ So if you think any of these facilities need improving around the campus or if t
 
 26
 00:01:56,111 --> 00:01:59,791
-then please come to one of our union meetings and make a suggestion.
+Then please come to one of our union meetings and make a suggestion.
 
 27
 00:02:00,511 --> 00:02:04,131

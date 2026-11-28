@@ -4,7 +4,7 @@ Hi Simon, how are you? How is your new car going?
 
 2
 00:00:07,350 --> 00:00:12,790
-Oh, don't ask me Anna. It's a nightmare. I should never have bought it.
+Don't ask me Anna. It's a nightmare. I should never have bought it.
 
 3
 00:00:12,950 --> 00:00:17,730
@@ -16,7 +16,7 @@ I did, but that's part of the problem. If I'd bought a second hand car, I wouldn
 
 5
 00:00:26,790 --> 00:00:30,010
-Oh, so I suppose you've got big repayments to make.
+So I suppose you've got big repayments to make.
 
 6
 00:00:30,010 --> 00:00:34,010
@@ -84,7 +84,7 @@ I wish he wasn't always right.
 
 22
 00:01:29,150 --> 00:01:32,370
-Well, maybe you should value his opinions more.
+Maybe you should value his opinions more.
 
 23
 00:01:32,850 --> 00:01:34,630
@@ -112,4 +112,4 @@ Oh Simon, you poor thing. I wish I could help you but I have even less money tha
 
 29
 00:02:03,030 --> 00:02:11,550
-Oh, don't say that. I wish I'd never bought the car. If it weren't for the car, I'd have no money worries now.
+Don't say that. I wish I'd never bought the car. If it weren't for the car, I'd have no money worries now.

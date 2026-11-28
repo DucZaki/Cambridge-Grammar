@@ -4,7 +4,7 @@ Hello, you must be Chi Wen. I'm Mrs Smith, but my homestay students all call me 
 
 2
 00:00:08,755 --> 00:00:12,035
-Oh, hello Lucy. I'm very pleased to meet you.
+Hello Lucy. I'm very pleased to meet you.
 
 3
 00:00:12,115 --> 00:00:15,055
@@ -12,11 +12,11 @@ So, how long have you been in Australia, Chi Wen?
 
 4
 00:00:15,615 --> 00:00:21,535
-Well, I only arrived last month, and I'm still finding it all a bit strange, actually.
+I only arrived last month, and I'm still finding it all a bit strange, actually.
 
 5
 00:00:21,575 --> 00:00:28,975
-Oh, don't worry. I'm sure it won't take long to settle in. If you like, I can introduce you to a friend of mine, Yi Ling.
+Don't worry. I'm sure it won't take long to settle in. If you like, I can introduce you to a friend of mine, Yi Ling.
 
 6
 00:00:29,475 --> 00:00:32,635
@@ -28,7 +28,7 @@ I know she's really enjoying herself here in Australia.
 
 8
 00:00:37,435 --> 00:00:38,995
-Oh, that would be nice.
+That would be nice.
 
 9
 00:00:39,235 --> 00:00:44,795
@@ -36,7 +36,7 @@ Now, I have had a lot of students staying with me over the years, and I do have 
 
 10
 00:00:45,315 --> 00:00:46,215
-Oh, of course.
+Of course.
 
 11
 00:00:46,575 --> 00:00:50,295
@@ -68,11 +68,11 @@ Yes, everyone makes their own breakfast. I do the shopping and I always make sur
 
 18
 00:01:18,695 --> 00:01:22,895
-is plenty of food in the fridge so you can prepare yourself a packed lunch to take to
+Is plenty of food in the fridge so you can prepare yourself a packed lunch to take to
 
 19
 00:01:22,895 --> 00:01:23,655
-college if you like.
+College if you like.
 
 20
 00:01:23,655 --> 00:01:29,375
@@ -80,7 +80,7 @@ Yes, I've noticed that in Australia you often eat sandwiches for lunch.
 
 21
 00:01:29,795 --> 00:01:33,975
-Well, we often eat lunch in a bit of a hurry so sandwiches are very convenient.
+We often eat lunch in a bit of a hurry so sandwiches are very convenient.
 
 22
 00:01:34,675 --> 00:01:37,855
@@ -104,7 +104,7 @@ I clean the kitchen and the living areas myself,
 
 27
 00:01:56,175 --> 00:01:59,955
-but I expect all my students to help out and clean their own rooms.
+But I expect all my students to help out and clean their own rooms.
 
 28
 00:02:00,755 --> 00:02:02,215

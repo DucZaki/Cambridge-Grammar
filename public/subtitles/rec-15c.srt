@@ -1,6 +1,6 @@
 1
 00:00:03,400 --> 00:00:07,560
-OK, so it's Millie's turn to give her tutorial today, isn't it?
+So it's Millie's turn to give her tutorial today, isn't it?
 
 2
 00:00:07,600 --> 00:00:13,720
@@ -12,7 +12,7 @@ I'm not sure how much you already know about solar towers, so I thought I'd star
 
 4
 00:00:19,960 --> 00:00:25,000
-questions. First of all, does anyone know how solar towers work?
+Questions. First of all, does anyone know how solar towers work?
 
 5
 00:00:25,200 --> 00:00:28,740
@@ -24,7 +24,7 @@ Yes, in a way. They actually work by using the sun to make columns of hot air th
 
 7
 00:00:36,360 --> 00:00:42,700
-upwards through the centre of the tower. Now, do you know how old this idea is?
+Upwards through the centre of the tower. Now, do you know how old this idea is?
 
 8
 00:00:42,980 --> 00:00:48,100
@@ -32,7 +32,7 @@ I would have thought it was a 20th century idea. That's when we've had to start 
 
 9
 00:00:48,100 --> 00:00:51,000
-about how to solve energy problems, isn't it?
+About how to solve energy problems, isn't it?
 
 10
 00:00:51,120 --> 00:00:56,700
@@ -40,7 +40,7 @@ No, I read something about this last week. The first time solar energy was produ
 
 11
 00:00:56,700 --> 00:00:59,140
-in the 17th century, wasn't it?
+In the 17th century, wasn't it?
 
 12
 00:00:59,380 --> 00:01:03,120
@@ -64,11 +64,11 @@ He's a professor from Germany, and he needed a country with plenty of sunshine a
 
 17
 00:01:23,740 --> 00:01:27,940
-for his research, so he chose Spain to build the first tower.
+For his research, so he chose Spain to build the first tower.
 
 18
 00:01:28,020 --> 00:01:32,940
-Correct! Well, everyone seems to know something about these towers.
+Correct! Everyone seems to know something about these towers.
 
 19
 00:01:32,960 --> 00:01:36,020
@@ -76,27 +76,27 @@ Yes, but I still don't really understand how they work.
 
 20
 00:01:36,460 --> 00:01:42,140
-Well, I've made a flowchart to help you. Firstly, you have to realise that they are
+I've made a flowchart to help you. Firstly, you have to realise that they are
 
 21
 00:01:42,140 --> 00:01:49,060
-very tall towers. They're constructed out of high-strength concrete, and they can be as high
+Very tall towers. They're constructed out of high-strength concrete, and they can be as high
 
 22
 00:01:49,060 --> 00:01:56,460
-as 1,000 feet. There's one being built in Australia that's one kilometer high. Now,
+As 1,000 feet. There's one being built in Australia that's one kilometer high. Now,
 
 23
 00:01:56,620 --> 00:02:02,600
-all around the base of the tower they have a sunlight collector, which is basically a large
+All around the base of the tower they have a sunlight collector, which is basically a large
 
 24
 00:02:02,600 --> 00:02:09,960
-sheet of plastic. It extends out for as much as seven kilometers, and it is raised off the ground
+Sheet of plastic. It extends out for as much as seven kilometers, and it is raised off the ground
 
 25
 00:02:09,960 --> 00:02:16,800
-slightly so it heats up the air underneath it. So it acts like a greenhouse then? That's exactly
+Slightly so it heats up the air underneath it. So it acts like a greenhouse then? That's exactly
 
 26
 00:02:16,800 --> 00:02:22,660
@@ -108,7 +108,7 @@ So, what happens to the air?
 
 28
 00:02:26,120 --> 00:02:31,020
-Well, the sunlight collector heats it to 65 degrees centigrade.
+The sunlight collector heats it to 65 degrees centigrade.
 
 29
 00:02:31,320 --> 00:02:35,800
@@ -140,11 +140,11 @@ I'll bet they're really expensive to operate.
 
 36
 00:03:07,880 --> 00:03:13,320
-Well, no, not necessarily. Because sunlight is free, after all,
+No, not necessarily. Because sunlight is free, after all,
 
 37
 00:03:13,320 --> 00:03:19,600
-so it's really only the initial outlay that is costly. After that, they're very efficient.
+So it's really only the initial outlay that is costly. After that, they're very efficient.
 
 38
 00:03:19,800 --> 00:03:22,440
@@ -152,7 +152,7 @@ But what about at night, when there is no sun?
 
 39
 00:03:22,980 --> 00:03:32,200
-Well, they've managed to find a way to store the electricity produced during the day, so it's no problem at night, or even on cloudy days.
+They've managed to find a way to store the electricity produced during the day, so it's no problem at night, or even on cloudy days.
 
 40
 00:03:32,340 --> 00:03:34,400
@@ -160,19 +160,19 @@ So there are no drawbacks then?
 
 41
 00:03:34,400 --> 00:03:41,500
-Ah, I didn't say that. One problem they do have is that a lot of the energy in the sunlight
+I didn't say that. One problem they do have is that a lot of the energy in the sunlight
 
 42
 00:03:41,500 --> 00:03:48,300
-is lost from the collector in the form of heat, and then, of the remaining heat, a large
+Is lost from the collector in the form of heat, and then, of the remaining heat, a large
 
 43
 00:03:48,300 --> 00:03:53,560
-proportion escapes from the top of the tower. But they are still worth the investment because,
+Proportion escapes from the top of the tower. But they are still worth the investment because,
 
 44
 00:03:53,600 --> 00:03:56,000
-as I said, sunlight is free.
+As I said, sunlight is free.
 
 45
 00:03:56,160 --> 00:04:02,580
@@ -180,7 +180,7 @@ Hang on. If these towers are so tall, how do they cope in high winds? Surely the
 
 46
 00:04:02,580 --> 00:04:03,400
-dangerous then?
+Dangerous then?
 
 47
 00:04:03,400 --> 00:04:09,520
@@ -188,7 +188,7 @@ Yes, keeping them stable is another drawback. I believe they anchor the towers t
 
 48
 00:04:09,520 --> 00:04:14,600
-with wires to stabilize them so they're not dangerous, but it is an issue.
+With wires to stabilize them so they're not dangerous, but it is an issue.
 
 49
 00:04:14,920 --> 00:04:20,240
@@ -196,4 +196,4 @@ You have certainly found an interesting topic today, so thanks, Millie. Perhaps 
 
 50
 00:04:20,240 --> 00:04:21,500
-a look at your pictures now.
+A look at your pictures now.
