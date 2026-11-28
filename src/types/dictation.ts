@@ -69,7 +69,17 @@ export interface UnitProgress {
   unitId: string;
   currentIndex: number;
   completedIds: number[];
+  sentenceInputs?: Record<number, string>;
   customSubtitleRaw?: string;
   youtubeUrl?: string;
+  updatedAt: string;
+}
+
+export interface DeviceSession {
+  activeUnitId: string;
+  activeRecordingId: string;
+  playbackRate: number;
+  autoLoop: boolean;
+  realtimeDiff: boolean;
   updatedAt: string;
 }

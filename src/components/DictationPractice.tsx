@@ -41,8 +41,11 @@ import {
   addHistoryEntry,
   addVocabNote,
   clearMistakes,
+  exportLearningBackup,
   getUnitCompletedSentences,
+  importLearningBackup,
   loadAllProgress,
+  loadDeviceSession,
   loadHistory,
   loadMistakes,
   loadProgress,
@@ -50,7 +53,10 @@ import {
   recordMistakes,
   removeMistake,
   removeVocabNote,
+  resetRecordingProgress,
+  saveDeviceSession,
   saveProgress,
+  saveSentenceDraft,
   updateVocabNote,
 } from '../utils/storage';
 import {
@@ -58,6 +64,7 @@ import {
   YouTubeSegmentPlayerHandle,
 } from './YouTubeSegmentPlayer';
 import { VocabNotesSection } from './VocabNotesSection';
+import { LearningProgressSection } from './LearningProgressSection';
 
 const FALLBACK_CUES: SubtitleCue[] = [
   {
@@ -71,15 +78,26 @@ const FALLBACK_CUES: SubtitleCue[] = [
 type MediaSourceMode = 'cambridge' | 'local' | 'youtube';
 
 export default function DictationPractice() {
-  const [unitId, setUnitId] = useState<string>(CAMBRIDGE_UNITS[0].id);
-  const [recordingId, setRecordingId] = useState<string>(
-    CAMBRIDGE_UNITS[0].recordings[0].id
+  const initialSession = useMemo(() => loadDeviceSession(), []);
+  const initialUnit = useMemo(
+    () =>
+      CAMBRIDGE_UNITS.find((u) => u.id === initialSession?.activeUnitId) ??
+      CAMBRIDGE_UNITS[0],
+    [initialSession]
   );
+  const initialRecording = useMemo(
+    () =>
+      initialUnit.recordings.find(
+        (r) => r.id === initialSession?.activeRecordingId
+      ) ?? initialUnit.recordings[0],
+    [initialUnit, initialSession]
+  );
+
+  const [unitId, setUnitId] = useState<string>(initialUnit.id);
+  const [recordingId, setRecordingId] = useState<string>(initialRecording.id);
   const [cues, setCues] = useState<SubtitleCue[]>(FALLBACK_CUES);
   const [sourceMode, setSourceMode] = useState<MediaSourceMode>('cambridge');
-  const [audioUrl, setAudioUrl] = useState<string | null>(
-    CAMBRIDGE_UNITS[0].recordings[0].audioUrl
-  );
+  const [audioUrl, setAudioUrl] = useState<string | null>(initialRecording.audioUrl);
   const [localAudioName, setLocalAudioName] = useState<string | null>(null);
   const [localSubName, setLocalSubName] = useState<string | null>(null);
   const [youtubeInput, setYoutubeInput] = useState('');
@@ -95,18 +113,27 @@ export default function DictationPractice() {
   const [userInput, setUserInput] = useState('');
   const [diffResult, setDiffResult] = useState<DiffResult | null>(null);
   const [showAnswer, setShowAnswer] = useState(false);
-  const [realtimeDiff, setRealtimeDiff] = useState(false);
+  const [realtimeDiff, setRealtimeDiff] = useState<boolean>(
+    initialSession?.realtimeDiff ?? false
+  );
 
   // Audio playback controls (play once per sentence by default; Ctrl replays)
   const [isPlaying, setIsPlaying] = useState(false);
-  const [autoLoop, setAutoLoop] = useState(false);
-  const [playbackRate, setPlaybackRate] = useState(1);
+  const [autoLoop, setAutoLoop] = useState<boolean>(
+    initialSession?.autoLoop ?? false
+  );
+  const [playbackRate, setPlaybackRate] = useState<number>(
+    initialSession?.playbackRate ?? 1
+  );
 
   // LocalStorage records
   const [progressMap, setProgressMap] = useState(() => loadAllProgress());
   const [mistakes, setMistakes] = useState<MistakeEntry[]>(() => loadMistakes());
   const [history, setHistory] = useState<PracticeSessionRecord[]>(() => loadHistory());
   const [vocabNotes, setVocabNotes] = useState<VocabNoteEntry[]>(() => loadVocabNotes());
+  const [lastSavedAt, setLastSavedAt] = useState<string>(
+    initialSession?.updatedAt ?? new Date().toISOString()
+  );
   const [noteWord, setNoteWord] = useState('');
   const [noteMeaning, setNoteMeaning] = useState('');
   const [noteSavedNotice, setNoteSavedNotice] = useState<string | null>(null);
@@ -249,12 +276,27 @@ export default function DictationPractice() {
       setYoutubeId(nextYtId);
       setSourceMode(nextSource);
 
-      if (saved) {
-        setCurrentIndex(Math.min(saved.currentIndex, Math.max(0, nextCues.length - 1)));
-        setCompletedIds(saved.completedIds);
+      const latestSaved = loadProgress(activeRecording.id);
+      const restoredIdx = latestSaved
+        ? Math.min(latestSaved.currentIndex, Math.max(0, nextCues.length - 1))
+        : 0;
+      const restoredCompleted = latestSaved?.completedIds ?? [];
+      const targetCue = nextCues[restoredIdx];
+      const restoredInput =
+        (targetCue && latestSaved?.sentenceInputs?.[targetCue.id]) ?? '';
+
+      setCurrentIndex(restoredIdx);
+      setCompletedIds(restoredCompleted);
+      setUserInput(restoredInput);
+
+      if (
+        targetCue &&
+        restoredCompleted.includes(targetCue.id) &&
+        restoredInput.trim()
+      ) {
+        setDiffResult(compareDictation(restoredInput, targetCue.text));
       } else {
-        setCurrentIndex(0);
-        setCompletedIds([]);
+        setDiffResult(null);
       }
     }
 
@@ -263,6 +305,18 @@ export default function DictationPractice() {
       cancelled = true;
     };
   }, [activeRecording]);
+
+  // Persist active device session automatically whenever unit/recording/preferences change
+  useEffect(() => {
+    const savedSession = saveDeviceSession({
+      activeUnitId: unitId,
+      activeRecordingId: activeRecording.id,
+      playbackRate,
+      autoLoop,
+      realtimeDiff,
+    });
+    setLastSavedAt(savedSession.updatedAt);
+  }, [unitId, activeRecording.id, playbackRate, autoLoop, realtimeDiff]);
 
   const stopPlayback = useCallback(() => {
     if (loopTimerRef.current) {
@@ -340,19 +394,26 @@ export default function DictationPractice() {
     (
       nextIndex: number,
       nextCompleted: number[],
-      extra?: { customSubtitleRaw?: string; youtubeUrl?: string }
+      extra?: {
+        customSubtitleRaw?: string;
+        youtubeUrl?: string;
+        sentenceInputs?: Record<number, string>;
+      }
     ) => {
       const prev = loadProgress(activeRecording.id);
+      const now = new Date().toISOString();
       saveProgress({
         recordingId: activeRecording.id,
         unitId,
         currentIndex: nextIndex,
         completedIds: nextCompleted,
+        sentenceInputs: extra?.sentenceInputs ?? prev?.sentenceInputs,
         customSubtitleRaw: extra?.customSubtitleRaw ?? prev?.customSubtitleRaw,
         youtubeUrl: extra?.youtubeUrl ?? prev?.youtubeUrl,
-        updatedAt: new Date().toISOString(),
+        updatedAt: now,
       });
       setProgressMap(loadAllProgress());
+      setLastSavedAt(now);
     },
     [activeRecording.id, unitId]
   );
@@ -477,6 +538,12 @@ export default function DictationPractice() {
     const result = compareDictation(userInput, currentCue.text);
     setDiffResult(result);
 
+    const prev = loadProgress(activeRecording.id);
+    const updatedInputs = {
+      ...(prev?.sentenceInputs ?? {}),
+      ...(userInput ? { [currentCue.id]: userInput } : {}),
+    };
+
     if (result.isExactMatch) {
       if (loopTimerRef.current) {
         window.clearTimeout(loopTimerRef.current);
@@ -484,7 +551,9 @@ export default function DictationPractice() {
       }
       const nextCompleted = Array.from(new Set([...completedIds, currentCue.id]));
       setCompletedIds(nextCompleted);
-      persistRecordingState(currentIndex, nextCompleted);
+      persistRecordingState(currentIndex, nextCompleted, {
+        sentenceInputs: updatedInputs,
+      });
 
       const updatedHistory = addHistoryEntry({
         unitId,
@@ -493,9 +562,14 @@ export default function DictationPractice() {
         totalCount: cues.length,
       });
       setHistory(updatedHistory);
-    } else if (result.missedWords.length > 0) {
-      const updated = recordMistakes(result.missedWords, unitId, currentCue.text);
-      setMistakes(updated);
+    } else {
+      persistRecordingState(currentIndex, completedIds, {
+        sentenceInputs: updatedInputs,
+      });
+      if (result.missedWords.length > 0) {
+        const updated = recordMistakes(result.missedWords, unitId, currentCue.text);
+        setMistakes(updated);
+      }
     }
   }, [
     currentCue,
@@ -505,6 +579,7 @@ export default function DictationPractice() {
     currentIndex,
     unitId,
     activeUnit.title,
+    activeRecording.id,
     activeRecording.label,
     cues.length,
   ]);
@@ -513,6 +588,15 @@ export default function DictationPractice() {
     if (!currentCue) return;
     const hinted = getNextWordHint(userInput, currentCue.text);
     setUserInput(hinted);
+    const nextMap = saveSentenceDraft(
+      activeRecording.id,
+      unitId,
+      currentIndex,
+      currentCue.id,
+      hinted
+    );
+    setProgressMap(nextMap);
+    setLastSavedAt(new Date().toISOString());
     if (realtimeDiff) {
       setDiffResult(compareDictation(hinted, currentCue.text));
     }
@@ -523,16 +607,24 @@ export default function DictationPractice() {
     (nextIdx: number, autoPlayNext = false) => {
       if (nextIdx < 0 || nextIdx >= cues.length) return;
       stopPlayback();
+      const nextCue = cues[nextIdx];
+      const latestSaved = loadProgress(activeRecording.id);
+      const savedInput =
+        (nextCue && latestSaved?.sentenceInputs?.[nextCue.id]) ?? '';
+
       setCurrentIndex(nextIdx);
-      setUserInput('');
-      setDiffResult(null);
+      setUserInput(savedInput);
+      if (nextCue && completedIds.includes(nextCue.id) && savedInput.trim()) {
+        setDiffResult(compareDictation(savedInput, nextCue.text));
+      } else {
+        setDiffResult(null);
+      }
       setShowAnswer(false);
       persistRecordingState(nextIdx, completedIds);
 
       window.setTimeout(() => {
         inputRef.current?.focus();
         if (autoPlayNext) {
-          const nextCue = cues[nextIdx];
           if (!nextCue) return;
           if (sourceMode === 'youtube' && youtubeId) {
             ytPlayerRef.current?.playSegment(nextCue.start, nextCue.end, playbackRate);
@@ -550,6 +642,7 @@ export default function DictationPractice() {
     [
       cues,
       stopPlayback,
+      activeRecording.id,
       persistRecordingState,
       completedIds,
       sourceMode,
@@ -587,9 +680,74 @@ export default function DictationPractice() {
 
   const handleInputChange = (val: string) => {
     setUserInput(val);
+    if (currentCue) {
+      const nextMap = saveSentenceDraft(
+        activeRecording.id,
+        unitId,
+        currentIndex,
+        currentCue.id,
+        val
+      );
+      setProgressMap(nextMap);
+      setLastSavedAt(new Date().toISOString());
+    }
     if (realtimeDiff && currentCue) {
       setDiffResult(compareDictation(val, currentCue.text));
     }
+  };
+
+  const handleJumpToRecording = (targetUnitId: string, targetRecId: string) => {
+    stopPlayback();
+    setUnitId(targetUnitId);
+    setRecordingId(targetRecId);
+  };
+
+  const handleResetRecording = (targetUnitId: string, targetRecId: string) => {
+    const nextMap = resetRecordingProgress(targetRecId, targetUnitId);
+    setProgressMap(nextMap);
+    setLastSavedAt(new Date().toISOString());
+    if (targetRecId === activeRecording.id) {
+      setCurrentIndex(0);
+      setCompletedIds([]);
+      setUserInput('');
+      setDiffResult(null);
+      setShowAnswer(false);
+    }
+  };
+
+  const handleExportBackup = () => {
+    const json = exportLearningBackup();
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `cambridge-grammar-progress-${new Date()
+      .toISOString()
+      .slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleImportBackup = async (file: File) => {
+    const text = await file.text();
+    if (!importLearningBackup(text)) {
+      setMediaNotice('File sao lưu không hợp lệ.');
+      return;
+    }
+    const nextSession = loadDeviceSession();
+    const nextProgress = loadAllProgress();
+    setProgressMap(nextProgress);
+    setMistakes(loadMistakes());
+    setHistory(loadHistory());
+    setVocabNotes(loadVocabNotes());
+    if (nextSession) {
+      setUnitId(nextSession.activeUnitId);
+      setRecordingId(nextSession.activeRecordingId);
+      setPlaybackRate(nextSession.playbackRate);
+      setAutoLoop(nextSession.autoLoop);
+      setRealtimeDiff(nextSession.realtimeDiff);
+    }
+    setLastSavedAt(new Date().toISOString());
   };
 
   const handleTextareaKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -1299,6 +1457,23 @@ export default function DictationPractice() {
             activeUnitId={activeUnit.id}
             onUpdate={(id, w, m) => setVocabNotes(updateVocabNote(id, w, m))}
             onRemove={(id) => setVocabNotes(removeVocabNote(id))}
+          />
+
+          {/* Dedicated Per-Device Learning Session & Progress Section */}
+          <LearningProgressSection
+            activeUnitTitle={activeUnit.title}
+            activeRecordingId={activeRecording.id}
+            activeRecordingLabel={activeRecording.label}
+            currentSentenceNumber={currentIndex + 1}
+            totalSentencesInRecording={cues.length}
+            progressMap={progressMap}
+            vocabCount={vocabNotes.length}
+            mistakeCount={mistakes.length}
+            lastSavedAt={lastSavedAt}
+            onJumpToRecording={handleJumpToRecording}
+            onResetRecording={handleResetRecording}
+            onExportBackup={handleExportBackup}
+            onImportBackup={handleImportBackup}
           />
 
           {/* Bottom Panel: Mistake Bank & Practice History */}
